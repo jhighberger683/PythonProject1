@@ -42,6 +42,8 @@ class Logic(QtWidgets.QMainWindow):
 
         try:
             user_id = int(user_id)
+            if user_id <= 0:
+                raise ValueError
             if user_id == '':
                 self.ui.Feedback.setText("Enter an ID")
                 return
