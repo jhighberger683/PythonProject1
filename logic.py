@@ -10,20 +10,23 @@ class Logic(QtWidgets.QMainWindow):
         self.ui.setupUi(self)
 
         self.model = VotingModel()
+        #Setting up csv file
 
         self.ui.SubmitButton.clicked.connect(self.submit)
 
 
-    def reset_ui(self):
+    def reset_ui(self)->None:
         self.ui.IDInput.clear()
         for radio in [self.ui.LeoVote, self.ui.MochiVote, self.ui.CherryVote]:
 
             radio.setAutoExclusive(False)
             radio.setChecked(False)
             radio.setAutoExclusive(True)
+        #resets radios and clears text box
 
 
-    def get_candidate(self):
+    def get_candidate(self)->str:
+    #just a standard getter for vote status
         if self.ui.LeoVote.isChecked():
             return 'Leonardo'
         elif self.ui.MochiVote.isChecked():
@@ -36,7 +39,9 @@ class Logic(QtWidgets.QMainWindow):
 
 
 
-    def submit(self):
+
+    def submit(self)->None:
+    #bulk of the "thinking" but mostly error handling
         user_id = self.ui.IDInput.text().strip()
         candidate = self.get_candidate()
 
